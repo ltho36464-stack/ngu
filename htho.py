@@ -10,10 +10,9 @@ json_data = json.loads(res.read().decode())
 data = json_data.get('list', [])
 
 if data:
-    now = datetime.datetime.now()
-    time_now = now.strftime("%Y-%m-%d %H:%M:%S")
+    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     
-    # TỰ ĐỘNG TÌM SỐ THỨ TỰ TIẾP THEO (1, 2, 3...)
+    # TỰ ĐỘNG TÌM SỐ THỨ TỰ FILE TIẾP THEO (1, 2, 3...)
     counter = 1
     while os.path.exists(f"{counter}.txt"):
         counter += 1
@@ -23,7 +22,7 @@ if data:
     line = "=" * 50
     dash = "-" * 50
     
-    p1 = [line, "DANH SACH KET QUA XUC XAC", f"Thoi gian: {time_now}", f"Tong so phien: {total}", line, "", f"{'STT':<5} {'ID':<12} {'KQ':<6} {'Xuc xac':<12} {'Diem':<6}", dash]
+    p1 = [line, "DANH SACH KET QUA XUC XAC", f"Thoi gian: {now}", f"Tong so phien: {total}", line, "", f"{'STT':<5} {'ID':<12} {'KQ':<6} {'Xuc xac':<12} {'Diem':<6}", dash]
 
     for i, item in enumerate(data, start=1):
         xx = item.get('dices', [0,0,0])
